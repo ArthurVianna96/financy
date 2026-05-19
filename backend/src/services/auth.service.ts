@@ -2,7 +2,7 @@ import { User } from "../../prisma/generated/prisma/client";
 import { prismaClient } from "../../prisma/prisma";
 import { LoginInput, RegisterInput } from "../dtos/input/auth.input";
 import { comparePassword, hashPassword } from "../utils/hash";
-import { signJwt } from "../utils/jwt";
+import { JwtPayload, signJwt, verifyJwt } from "../utils/jwt";
 
 export class AuthService {
   async register(data: RegisterInput) {
@@ -52,19 +52,47 @@ export class AuthService {
     return this.generateTokens(existingUser);
   }
 
+  async refresh(refreshToken: string) {
+    let payload: JwtPayload;
+
+    try {
+      payload = verifyJwt(refreshToken);
+    } catch (error) {
+      throw new Error("Refresh token inválido ou expirado");
+    }
+
+    if (payload.type !== "refresh") {
+      throw new Error("Token informado não é um refresh token");
+    }
+
+    const user = await prismaClient.user.findUnique({
+      where: {
+        id: payload.id,
+      },
+    });
+
+    if (!user) {
+      throw new Error("Usuário não encontrado");
+    }
+
+    return this.generateTokens(user);
+  }
+
   generateTokens(user: User) {
     const token = signJwt(
       {
         id: user.id,
         email: user.email,
+        type: "access",
       },
-      "15m",
+      "30m",
     );
 
     const refreshToken = signJwt(
       {
         id: user.id,
         email: user.email,
+        type: "refresh",
       },
       "1d",
     );

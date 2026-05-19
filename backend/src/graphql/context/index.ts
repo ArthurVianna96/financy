@@ -23,7 +23,10 @@ export const buildContext = async ({
     token = authHeader.substring("Bearer ".length);
     try {
       const payload = verifyJwt(token) as JwtPayload;
-      userId = payload.id;
+
+      if (payload.type === "access") {
+        userId = payload.id;
+      }
     } catch (error) {}
   }
 
