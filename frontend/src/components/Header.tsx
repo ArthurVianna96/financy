@@ -8,7 +8,7 @@ import { Button } from "./ui/button";
 type NavItem = { to: string; label: string; end?: boolean };
 
 const NAV_ITEMS: NavItem[] = [
-  { to: "/", label: "Dashboard", end: true },
+  { to: "/dashboard", label: "Dashboard", end: true },
   { to: "/transactions", label: "Transações" },
   { to: "/categories", label: "Categorias" },
 ];
@@ -27,7 +27,10 @@ export default function Header() {
           <img src={Logo} alt="Financy Logo" />
         </NavLink>
 
-        <nav aria-label="Principal" className="hidden justify-self-center md:block">
+        <nav
+          aria-label="Principal"
+          className="hidden justify-self-center md:block"
+        >
           <ul className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
@@ -50,7 +53,12 @@ export default function Header() {
           </ul>
         </nav>
 
-        <Button variant="ghost" size="icon" asChild className="justify-self-end">
+        <Button
+          variant="ghost"
+          size="icon"
+          asChild
+          className="justify-self-end"
+        >
           <Link to="/perfil">
             <Avatar>
               <AvatarFallback className="bg-gray-300 text-gray-700">
