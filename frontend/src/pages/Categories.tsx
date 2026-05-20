@@ -1,3 +1,4 @@
+import type { Reference } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { useEffect } from "react";
 import { toast } from "sonner";
@@ -18,10 +19,15 @@ export default function Categories() {
   const [deleteCategory] = useMutation(DELETE_CATEGORY, {
     update(cache, _result, { variables }) {
       if (!variables?.id) return;
-      cache.evict({
-        id: cache.identify({ __typename: "Category", id: variables.id }),
+      cache.modify({
+        fields: {
+          listCategories(existing: readonly Reference[] = [], { readField }) {
+            return existing.filter(
+              (ref) => readField<string>("id", ref) !== variables.id,
+            );
+          },
+        },
       });
-      cache.gc();
     },
     onCompleted: () => toast.success("Categoria excluída"),
     onError: () => toast.error("Não foi possível excluir a categoria"),

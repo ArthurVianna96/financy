@@ -1,3 +1,4 @@
+import type { Reference } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { endOfMonth, isWithinInterval, startOfMonth } from "date-fns";
 import { useEffect, useMemo, useState } from "react";
@@ -38,10 +39,15 @@ export default function Transactions() {
   const [deleteTransaction] = useMutation(DELETE_TRANSACTION, {
     update(cache, _result, { variables }) {
       if (!variables?.id) return;
-      cache.evict({
-        id: cache.identify({ __typename: "Transaction", id: variables.id }),
+      cache.modify({
+        fields: {
+          listTransactions(existing: readonly Reference[] = [], { readField }) {
+            return existing.filter(
+              (ref) => readField<string>("id", ref) !== variables.id,
+            );
+          },
+        },
       });
-      cache.gc();
     },
     onCompleted: () => toast.success("Transação excluída"),
     onError: () => toast.error("Não foi possível excluir a transação"),

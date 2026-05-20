@@ -43,6 +43,27 @@ export function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
+
+export function formatCurrency(value: number | string): string {
+  const num = typeof value === "string" ? parseFloat(value) : value;
+  return currencyFormatter.format(Number.isFinite(num) ? num : 0);
+}
+
+export function formatSignedCurrency(
+  amount: string | number,
+  type: "DEBIT" | "CREDIT",
+): string {
+  const num =
+    typeof amount === "string" ? parseFloat(amount) : amount;
+  const value = Math.abs(Number.isFinite(num) ? num : 0);
+  const sign = type === "CREDIT" ? "+" : "-";
+  return `${sign} ${currencyFormatter.format(value)}`;
+}
+
 export function buildPeriodOptions() {
   const today = new Date();
   return Array.from({ length: 12 }).map((_, index) => {
