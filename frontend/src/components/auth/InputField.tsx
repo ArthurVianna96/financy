@@ -13,7 +13,9 @@ type InputFieldProps = {
   placeholder?: string;
   helperText?: string;
   required?: boolean;
-  onchange: ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
+  value?: string;
+  disabled?: boolean;
+  onchange?: ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
 };
 
 export function InputField({
@@ -24,6 +26,8 @@ export function InputField({
   placeholder,
   helperText,
   required,
+  value,
+  disabled,
   onchange,
 }: InputFieldProps) {
   const [showPassword, setShowPassword] = useState(false);
@@ -61,9 +65,11 @@ export function InputField({
           placeholder={placeholder}
           className={clsx("h-11 pl-9 text-sm", isPassword ? "pr-9" : "")}
           required={required}
+          value={value}
+          disabled={disabled}
           onChange={onchange}
         />
-        {isPassword && renderPasswordAction()}
+        {isPassword && !disabled && renderPasswordAction()}
       </div>
 
       {helperText && <p className="text-xs text-gray-500">{helperText}</p>}

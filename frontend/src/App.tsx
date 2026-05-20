@@ -1,5 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
+import AuthenticatedLayout from "./components/AuthenticatedLayout";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
@@ -10,34 +11,40 @@ import { useAuthStore } from "./stores/auth";
 function ProtectedLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return <Outlet />;
+  return (
+    <AuthenticatedLayout>
+      <Outlet />
+    </AuthenticatedLayout>
+  );
 }
 
 function PublicLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   if (isAuthenticated) return <Navigate to="/" replace />;
-  return <Outlet />;
+  return (
+    <Layout>
+      <Outlet />
+    </Layout>
+  );
 }
 
 function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route element={<PublicLayout />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<SignUp />} />
-        </Route>
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
+      </Route>
 
-        <Route element={<ProtectedLayout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/transactions" element={<Profile />} />
-          <Route path="/categories" element={<Profile />} />
-          <Route path="/perfil" element={<Profile />} />
-        </Route>
+      <Route element={<ProtectedLayout />}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/transactions" element={<Profile />} />
+        <Route path="/categories" element={<Profile />} />
+        <Route path="/perfil" element={<Profile />} />
+      </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Layout>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

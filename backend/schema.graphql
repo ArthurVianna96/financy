@@ -57,6 +57,7 @@ type Mutation {
   register(data: RegisterInput!): RegisterOutput!
   updateCategory(data: UpdateCategoryInput!): CategoryModel!
   updateTransaction(data: UpdateTransactionInput!): TransactionModel!
+  updateUser(data: UpdateUserInput!): UserModel!
 }
 
 type Query {
@@ -121,6 +122,10 @@ input UpdateTransactionInput {
   description: String
   id: String!
   type: String
+}
+
+input UpdateUserInput {
+  name: String!
 }
 
 type UserModel {

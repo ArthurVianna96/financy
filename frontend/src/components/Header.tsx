@@ -18,16 +18,16 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex h-[69px] max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto grid h-[69px] max-w-7xl grid-cols-3 items-center px-6">
         <NavLink
           to="/"
-          className="flex items-center gap-2 text-brand-base"
+          className="flex items-center gap-2 justify-self-start text-brand-base"
           aria-label="Financy — ir para o dashboard"
         >
           <img src={Logo} alt="Financy Logo" />
         </NavLink>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label="Principal" className="hidden justify-self-center md:block">
           <ul className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
@@ -50,7 +50,7 @@ export default function Header() {
           </ul>
         </nav>
 
-        <Button variant="ghost" size="icon" asChild>
+        <Button variant="ghost" size="icon" asChild className="justify-self-end">
           <Link to="/perfil">
             <Avatar>
               <AvatarFallback className="bg-gray-300 text-gray-700">

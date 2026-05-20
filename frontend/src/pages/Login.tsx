@@ -41,7 +41,7 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-100 px-4 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-100 px-4">
       <img src={logo} alt="Financy" className="mb-8 h-8 w-auto" />
 
       <Card className="w-full max-w-md rounded-xl p-4 py-8">

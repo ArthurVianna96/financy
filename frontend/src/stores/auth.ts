@@ -1,7 +1,13 @@
 import { apolloClient } from "@/lib/apollo";
 import { LOGIN } from "@/lib/graphql/mutations/Login";
 import { REGISTER } from "@/lib/graphql/mutations/Register";
-import type { LoginInput, RegisterInput, User } from "@/types";
+import { UPDATE_USER } from "@/lib/graphql/mutations/User";
+import {
+  type LoginInput,
+  type RegisterInput,
+  type UpdateUserInput,
+  type User,
+} from "@/types";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -21,12 +27,18 @@ type LoginMutationData = {
   };
 };
 
+type UpdateUserMutationData = {
+  updateUser: User;
+};
+
 interface AuthState {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
   signup: (data: RegisterInput) => Promise<boolean>;
   login: (data: LoginInput) => Promise<boolean>;
+  logout: () => void;
+  updateUser: (data: UpdateUserInput) => Promise<boolean>;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -68,6 +80,10 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
+      logout: () => {
+        set({ user: null, token: null, isAuthenticated: false });
+      },
+
       login: async (data: LoginInput) => {
         try {
           const { data: loginMutation } = await apolloClient.mutate<
@@ -95,7 +111,33 @@ export const useAuthStore = create<AuthState>()(
           throw error;
         }
       },
+
+      updateUser: async (data: UpdateUserInput) => {
+        try {
+          const { data: updateUserMutation } = await apolloClient.mutate<
+            UpdateUserMutationData,
+            { data: UpdateUserInput }
+          >({
+            mutation: UPDATE_USER,
+            variables: {
+              data: {
+                name: data.name,
+              },
+            },
+          });
+
+          if (updateUserMutation.updateUser) {
+            set({ user: { ...updateUserMutation.updateUser } });
+            return true;
+          }
+          return false;
+        } catch (error) {
+          console.log("Erro ao atualizar o usuário");
+          throw error;
+        }
+      },
     }),
+
     { name: "auth-storage" },
   ),
 );
