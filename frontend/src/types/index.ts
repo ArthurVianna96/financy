@@ -20,3 +20,25 @@ export interface LoginInput {
 export interface UpdateUserInput {
   name: string;
 }
+
+export interface Category {
+  id: string;
+  title: string;
+  icon: string;
+  color: string;
+  description?: string | null;
+}
+
+export type TransactionType = "DEBIT" | "CREDIT";
+
+export interface Transaction {
+  id: string;
+  type: TransactionType;
+  description: string;
+  amount: string;
+  date: string;
+  categoryId: string;
+  category?: Category | null;
+  createdAt: string;
+  updatedAt: string;
+}

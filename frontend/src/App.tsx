@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import SignUp from "./pages/SignUp";
+import Transactions from "./pages/Transactions";
 import { useAuthStore } from "./stores/auth";
 
 function ProtectedLayout() {
@@ -38,7 +39,7 @@ function App() {
 
       <Route element={<ProtectedLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/transactions" element={<Profile />} />
+        <Route path="/transactions" element={<Transactions />} />
         <Route path="/categories" element={<Profile />} />
         <Route path="/perfil" element={<Profile />} />
       </Route>

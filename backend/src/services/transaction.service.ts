@@ -68,4 +68,8 @@ export class TransactionService {
 
     return prismaClient.transaction.delete({ where: { id: transactionId } });
   }
+
+  async countTransactionsByCategory(categoryId: string, userId: string) {
+    return prismaClient.transaction.count({ where: { userId, categoryId } });
+  }
 }

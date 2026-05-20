@@ -1,4 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
+import { format, subMonths } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -13,4 +15,41 @@ export function getInitials(name: string | undefined): string {
   const firstInitial = firstName[0] ?? "";
   const lastInitial = lastName ? lastName[0] : "";
   return (firstInitial + lastInitial).toUpperCase() || "?";
+}
+
+export function toPascalCase(string: string): string {
+  return string
+    .replace(/(?:^|[\s_-])(\w)/g, (_, char) => char.toUpperCase())
+    .replace(/[\s_-]/g, "");
+}
+
+const CATEGORY_COLORS = {
+  red: { bg: "bg-red-light", color: "text-red-base" },
+  blue: { bg: "bg-blue-light", color: "text-blue-base" },
+  green: { bg: "bg-green-light", color: "text-green-base" },
+  yellow: { bg: "bg-yellow-light", color: "text-yellow-base" },
+  orange: { bg: "bg-orange-light", color: "text-orange-base" },
+  purple: { bg: "bg-purple-light", color: "text-purple-base" },
+  pink: { bg: "bg-pink-light", color: "text-pink-base" },
+} as const;
+
+export type CategoryColor = keyof typeof CATEGORY_COLORS;
+
+export function getCategoryColors(color: string) {
+  return CATEGORY_COLORS[color as CategoryColor] ?? CATEGORY_COLORS.blue;
+}
+
+export function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+export function buildPeriodOptions() {
+  const today = new Date();
+  return Array.from({ length: 12 }).map((_, index) => {
+    const date = subMonths(today, index);
+    return {
+      value: format(date, "yyyy-MM"),
+      label: capitalize(format(date, "MMMM / yyyy", { locale: ptBR })),
+    };
+  });
 }

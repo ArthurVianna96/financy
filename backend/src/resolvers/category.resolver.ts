@@ -1,4 +1,12 @@
-import { Arg, Mutation, Query, Resolver, UseMiddleware } from "type-graphql";
+import {
+  Arg,
+  FieldResolver,
+  Mutation,
+  Query,
+  Resolver,
+  Root,
+  UseMiddleware,
+} from "type-graphql";
 import { User } from "../../prisma/generated/prisma/client";
 import {
   CreateCategoryInput,
@@ -8,11 +16,13 @@ import { GqlUser } from "../graphql/decorators/user.decorator";
 import { IsAuth } from "../middlewares/auth.middleware";
 import { CategoryModel } from "../models/category.model";
 import { CategoryService } from "../services/category.service";
+import { TransactionService } from "../services/transaction.service";
 
-@Resolver()
+@Resolver(() => CategoryModel)
 @UseMiddleware(IsAuth)
 export class CategoryResolver {
   private categoryService = new CategoryService();
+  private transactionService = new TransactionService();
 
   @Query(() => [CategoryModel])
   async listCategories(@GqlUser() user: User): Promise<CategoryModel[]> {
@@ -45,5 +55,21 @@ export class CategoryResolver {
     @GqlUser() user: User,
   ): Promise<CategoryModel> {
     return this.categoryService.update(data, user.id);
+  }
+
+  @FieldResolver(() => Number)
+  async transactionsCount(
+    @Root() category: CategoryModel,
+    @GqlUser() user: User,
+  ): Promise<Number> {
+    const test = await this.transactionService.countTransactionsByCategory(
+      category.id,
+      user.id,
+    );
+    console.log(test);
+    return this.transactionService.countTransactionsByCategory(
+      category.id,
+      user.id,
+    );
   }
 }
