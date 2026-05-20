@@ -5,6 +5,7 @@ export const LIST_CATEGORIES = gql`
     listCategories {
       id
       title
+      description
       icon
       color
       transactionsCount

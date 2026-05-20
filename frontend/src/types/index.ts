@@ -27,6 +27,7 @@ export interface Category {
   icon: string;
   color: string;
   description?: string | null;
+  transactionsCount?: number;
 }
 
 export type TransactionType = "DEBIT" | "CREDIT";
