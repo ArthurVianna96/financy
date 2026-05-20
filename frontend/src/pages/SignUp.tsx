@@ -12,8 +12,37 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useAuthStore } from "@/stores/auth";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function SignUp() {
+  const signup = useAuthStore((state) => state.signup);
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.SubmitEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const signupMutate = await signup({
+        name,
+        email,
+        password,
+      });
+      if (signupMutate) {
+        toast.success("Cadastro realizado com sucesso");
+      }
+    } catch (error) {
+      toast.error("Error ao realizar cadastro");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gray-100 px-4 py-10">
       <img src={logo} alt="Financy" className="mb-8 h-8 w-auto" />
@@ -29,15 +58,14 @@ export default function SignUp() {
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <form
-            className="space-y-6"
-            onSubmit={(event) => event.preventDefault()}
-          >
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <InputField
               id="name"
               label="Nome completo"
               placeholder="Seu nome completo"
               icon={User}
+              required
+              onchange={(e) => setName(e.target.value)}
             />
             <InputField
               id="email"
@@ -45,6 +73,8 @@ export default function SignUp() {
               type="email"
               placeholder="mail@exemplo.com"
               icon={Mail}
+              required
+              onchange={(e) => setEmail(e.target.value)}
             />
             <InputField
               id="password"
@@ -52,12 +82,15 @@ export default function SignUp() {
               type="password"
               placeholder="Digite sua senha"
               icon={Lock}
+              required
+              onchange={(e) => setPassword(e.target.value)}
             />
 
             <Button
               type="submit"
               className="w-full text-sm"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit}
+              disabled={loading}
             >
               Cadastrar
             </Button>

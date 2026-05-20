@@ -1,5 +1,5 @@
 import { Eye, EyeClosed, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { useState, type ChangeEventHandler } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +12,8 @@ type InputFieldProps = {
   type?: string;
   placeholder?: string;
   helperText?: string;
+  required?: boolean;
+  onchange: ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
 };
 
 export function InputField({
@@ -21,6 +23,8 @@ export function InputField({
   type = "text",
   placeholder,
   helperText,
+  required,
+  onchange,
 }: InputFieldProps) {
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === "password";
@@ -56,6 +60,8 @@ export function InputField({
           type={inputType}
           placeholder={placeholder}
           className={clsx("h-11 pl-9 text-sm", isPassword ? "pr-9" : "")}
+          required={required}
+          onChange={onchange}
         />
         {isPassword && renderPasswordAction()}
       </div>
