@@ -16,7 +16,7 @@ export class CategoryResolver {
 
   @Query(() => [CategoryModel])
   async listCategories(@GqlUser() user: User): Promise<CategoryModel[]> {
-    return (this, this.categoryService.list(user.id));
+    return this.categoryService.list(user.id);
   }
 
   @Mutation(() => CategoryModel)
@@ -32,8 +32,9 @@ export class CategoryResolver {
   async deleteCategory(
     @Arg("id", () => String)
     id: string,
+    @GqlUser() user: User,
   ): Promise<Boolean> {
-    await this.categoryService.delete(id);
+    await this.categoryService.delete(id, user.id);
     return true;
   }
 
@@ -41,7 +42,8 @@ export class CategoryResolver {
   async updateCategory(
     @Arg("data", () => UpdateCategoryInput)
     data: UpdateCategoryInput,
+    @GqlUser() user: User,
   ): Promise<CategoryModel> {
-    return this.categoryService.update(data);
+    return this.categoryService.update(data, user.id);
   }
 }

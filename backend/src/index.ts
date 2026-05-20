@@ -7,6 +7,7 @@ import { buildSchema } from "type-graphql";
 import { buildContext } from "./graphql/context";
 import { AuthResolver } from "./resolvers/auth.resolver";
 import { CategoryResolver } from "./resolvers/category.resolver";
+import { TransactionResolver } from "./resolvers/transaction.resolver";
 
 const PORT = process.env.PORT;
 
@@ -14,7 +15,7 @@ async function bootstrap() {
   const app = express();
 
   const schema = await buildSchema({
-    resolvers: [AuthResolver, CategoryResolver],
+    resolvers: [AuthResolver, CategoryResolver, TransactionResolver],
     validate: false,
     emitSchemaFile: "./schema.graphql",
   });

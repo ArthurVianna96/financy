@@ -23,6 +23,14 @@ input CreateCategoryInput {
   title: String!
 }
 
+input CreateTransactionInput {
+  amount: String!
+  categoryId: String!
+  date: DateTimeISO!
+  description: String!
+  type: String!
+}
+
 """
 A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.This scalar is serialized to a string in ISO 8601 format and parsed from a string in ISO 8601 format.
 """
@@ -41,15 +49,19 @@ type LoginOutput {
 
 type Mutation {
   createCategory(data: CreateCategoryInput!): CategoryModel!
+  createTransaction(data: CreateTransactionInput!): TransactionModel!
   deleteCategory(id: String!): Boolean!
+  deleteTransaction(id: String!): Boolean!
   login(data: LoginInput!): LoginOutput!
   refreshToken(data: RefreshTokenInput!): RefreshTokenOutput!
   register(data: RegisterInput!): RegisterOutput!
   updateCategory(data: UpdateCategoryInput!): CategoryModel!
+  updateTransaction(data: UpdateTransactionInput!): TransactionModel!
 }
 
 type Query {
   listCategories: [CategoryModel!]!
+  listTransactions: [TransactionModel!]!
   test: Boolean!
 }
 
@@ -85,6 +97,8 @@ type TransactionModel {
   id: ID!
   type: TransactionType!
   updatedAt: DateTimeISO!
+  user: UserModel
+  userId: String!
 }
 
 enum TransactionType {
@@ -98,6 +112,15 @@ input UpdateCategoryInput {
   icon: String
   id: String!
   title: String
+}
+
+input UpdateTransactionInput {
+  amount: String
+  categoryId: String
+  date: DateTimeISO
+  description: String
+  id: String!
+  type: String
 }
 
 type UserModel {

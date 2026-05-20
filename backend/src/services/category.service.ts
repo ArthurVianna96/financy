@@ -5,10 +5,11 @@ import {
 } from "../dtos/input/category.input";
 
 export class CategoryService {
-  async findByIdOrThrow(categoryId: string): Promise<Boolean> {
+  async findByIdOrThrow(categoryId: string, userId: string): Promise<Boolean> {
     const existingCategory = await prismaClient.category.findUnique({
       where: {
         id: categoryId,
+        userId,
       },
     });
 
@@ -44,8 +45,8 @@ export class CategoryService {
     return prismaClient.category.findMany({ where: { userId } });
   }
 
-  async update(data: UpdateCategoryInput) {
-    await this.findByIdOrThrow(data.id);
+  async update(data: UpdateCategoryInput, userId: string) {
+    await this.findByIdOrThrow(data.id, userId);
 
     return prismaClient.category.update({
       where: { id: data.id },
@@ -58,8 +59,8 @@ export class CategoryService {
     });
   }
 
-  async delete(categoryId: string) {
-    await this.findByIdOrThrow(categoryId);
+  async delete(categoryId: string, userId: string) {
+    await this.findByIdOrThrow(categoryId, userId);
 
     return prismaClient.category.delete({ where: { id: categoryId } });
   }
