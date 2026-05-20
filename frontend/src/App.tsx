@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
+import Profile from "./pages/Profile";
 import SignUp from "./pages/SignUp";
 import { useAuthStore } from "./stores/auth";
 
@@ -29,6 +30,9 @@ function App() {
 
         <Route element={<ProtectedLayout />}>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/transactions" element={<Profile />} />
+          <Route path="/categories" element={<Profile />} />
+          <Route path="/perfil" element={<Profile />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
