@@ -85,7 +85,7 @@ export class AuthService {
         email: user.email,
         type: "access",
       },
-      "30m",
+      "15m",
     );
 
     const refreshToken = signJwt(
