@@ -12,7 +12,7 @@ import { Observable } from "rxjs";
 import { useAuthStore } from "@/stores/auth";
 
 const httpLink = new HttpLink({
-  uri: import.meta.env.VITE_GRAPHQL_ENDPOINT_URL,
+  uri: import.meta.env.VITE_BACKEND_URL,
 });
 
 const authLink = new SetContextLink((prevContext) => {
