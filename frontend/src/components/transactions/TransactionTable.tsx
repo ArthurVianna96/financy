@@ -3,7 +3,7 @@ import { TransactionRow } from "@/components/transactions/TransactionRow";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Transaction } from "@/types";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 8;
 
 export function TransactionTable({
   loading,

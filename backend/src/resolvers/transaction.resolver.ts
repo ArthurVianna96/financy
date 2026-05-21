@@ -9,7 +9,7 @@ import { IsAuth } from "../middlewares/auth.middleware";
 import { TransactionModel } from "../models/transaction.model";
 import { TransactionService } from "../services/transaction.service";
 
-@Resolver()
+@Resolver(() => TransactionModel)
 @UseMiddleware(IsAuth)
 export class TransactionResolver {
   private transactionService = new TransactionService();

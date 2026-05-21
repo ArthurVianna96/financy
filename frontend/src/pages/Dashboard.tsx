@@ -1,10 +1,11 @@
 import { useQuery } from "@apollo/client/react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { CategorySummary } from "@/components/dashboard/CategorySummary";
 import { DashboardStats } from "@/components/dashboard/DashboardStats";
 import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
+import { TransactionDialog } from "@/components/transactions/TransactionDialog";
 import { LIST_CATEGORIES } from "@/lib/graphql/queries/Categories";
 import { LIST_TRANSACTIONS } from "@/lib/graphql/queries/Transactions";
 import type { Category, Transaction } from "@/types";
@@ -25,6 +26,8 @@ export default function Dashboard() {
     []) as Transaction[];
   const categories = (categoriesData?.listCategories ?? []) as Category[];
 
+  const [dialogOpen, setDialogOpen] = useState(false);
+
   useEffect(() => {
     if (transactionsError) toast.error("Erro ao carregar transações");
   }, [transactionsError]);
@@ -42,7 +45,7 @@ export default function Dashboard() {
           <RecentTransactions
             loading={transactionsLoading}
             transactions={transactions}
-            onCreate={() => toast("Em breve: criar transação")}
+            onCreate={() => setDialogOpen(true)}
           />
         </div>
         <div>
@@ -53,6 +56,12 @@ export default function Dashboard() {
           />
         </div>
       </div>
+
+      <TransactionDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        categories={categories}
+      />
     </div>
   );
 }

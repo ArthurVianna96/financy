@@ -35,6 +35,35 @@ const CATEGORY_COLORS = {
 
 export type CategoryColor = keyof typeof CATEGORY_COLORS;
 
+export const CATEGORY_ICON_OPTIONS = [
+  "briefcase-business",
+  "car-front",
+  "heart-plus",
+  "piggy-bank",
+  "shopping-cart",
+  "ticket",
+  "tool-case",
+  "utensils",
+  "paw-print",
+  "house",
+  "gift",
+  "dumbbell",
+  "book-open",
+  "baggage-claim",
+  "mailbox",
+  "receipt-text",
+] as const;
+
+export const CATEGORY_COLOR_OPTIONS: CategoryColor[] = [
+  "green",
+  "blue",
+  "purple",
+  "pink",
+  "red",
+  "orange",
+  "yellow",
+];
+
 export function getCategoryColors(color: string) {
   return CATEGORY_COLORS[color as CategoryColor] ?? CATEGORY_COLORS.blue;
 }
@@ -57,8 +86,7 @@ export function formatSignedCurrency(
   amount: string | number,
   type: "DEBIT" | "CREDIT",
 ): string {
-  const num =
-    typeof amount === "string" ? parseFloat(amount) : amount;
+  const num = typeof amount === "string" ? parseFloat(amount) : amount;
   const value = Math.abs(Number.isFinite(num) ? num : 0);
   const sign = type === "CREDIT" ? "+" : "-";
   return `${sign} ${currencyFormatter.format(value)}`;

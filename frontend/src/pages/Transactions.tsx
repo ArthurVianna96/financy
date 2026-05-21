@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import PageHeader from "@/components/PageHeader";
+import { TransactionDialog } from "@/components/transactions/TransactionDialog";
 import {
   INITIAL_TRANSACTION_FILTERS,
   TransactionFilters,
@@ -30,11 +31,25 @@ export default function Transactions() {
     INITIAL_TRANSACTION_FILTERS,
   );
   const [page, setPage] = useState(1);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<Transaction | null>(null);
 
   const transactions = (transactionsData?.listTransactions ??
     []) as Transaction[];
   const categories = (categoriesData?.listCategories ?? []) as Category[];
   const loading = transactionsLoading || categoriesLoading;
+
+  const openCreate = () => {
+    setEditing(null);
+    setDialogOpen(true);
+  };
+
+  const openEdit = (id: string) => {
+    const target = transactions.find((transaction) => transaction.id === id);
+    if (!target) return;
+    setEditing(target);
+    setDialogOpen(true);
+  };
 
   const [deleteTransaction] = useMutation(DELETE_TRANSACTION, {
     update(cache, _result, { variables }) {
@@ -98,7 +113,7 @@ export default function Transactions() {
         title="Transações"
         description="Gerencie todas as suas transações financeiras"
         ctaText="Nova transação"
-        onCtaClick={() => toast("Implementar")}
+        onCtaClick={openCreate}
       />
 
       <TransactionFilters
@@ -113,7 +128,14 @@ export default function Transactions() {
         page={page}
         onPageChange={setPage}
         onDelete={handleDelete}
-        onEdit={() => toast("Em breve: editar transação")}
+        onEdit={openEdit}
+      />
+
+      <TransactionDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        categories={categories}
+        transaction={editing}
       />
     </div>
   );

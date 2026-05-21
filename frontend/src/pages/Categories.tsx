@@ -1,8 +1,9 @@
 import type { Reference } from "@apollo/client";
 import { useMutation, useQuery } from "@apollo/client/react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { CategoryDialog } from "@/components/categories/CategoryDialog";
 import { CategoryGrid } from "@/components/categories/CategoryGrid";
 import { CategoryStats } from "@/components/categories/CategoryStats";
 import PageHeader from "@/components/PageHeader";
@@ -15,6 +16,18 @@ export default function Categories() {
     LIST_CATEGORIES,
   );
   const categories = (data?.listCategories ?? []) as Category[];
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<Category | null>(null);
+
+  const openCreate = () => {
+    setEditing(null);
+    setDialogOpen(true);
+  };
+  const openEdit = (category: Category) => {
+    setEditing(category);
+    setDialogOpen(true);
+  };
 
   const [deleteCategory] = useMutation(DELETE_CATEGORY, {
     update(cache, _result, { variables }) {
@@ -50,7 +63,7 @@ export default function Categories() {
         title="Categorias"
         description="Organize suas transações por categorias"
         ctaText="Nova categoria"
-        onCtaClick={() => toast("Em breve: criar categoria")}
+        onCtaClick={openCreate}
       />
 
       <CategoryStats categories={categories} />
@@ -59,7 +72,13 @@ export default function Categories() {
         loading={loading}
         categories={categories}
         onDelete={handleDelete}
-        onEdit={() => toast("Em breve: editar categoria")}
+        onEdit={openEdit}
+      />
+
+      <CategoryDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        category={editing}
       />
     </div>
   );
